@@ -1,0 +1,22 @@
+[
+  {
+    "gas": "CO2",
+    "gwp_100": 1,
+    "source": "IPCC AR5 WG1 Ch.8 Table 8.A.1 (100-year)"
+  },
+  {
+    "gas": "CH4",
+    "gwp_100": 28,
+    "source": "IPCC AR5 WG1 Ch.8 Table 8.A.1 (100-year)"
+  },
+  {
+    "gas": "N2O",
+    "gwp_100": 265,
+    "source": "IPCC AR5 WG1 Ch.8 Table 8.A.1 (100-year)"
+  },
+  {
+    "gas": "HFC-134a",
+    "gwp_100": 1300,
+    "source": "IPCC AR5 WG1 Ch.8 Table 8.A.1 (100-year)"
+  }
+]

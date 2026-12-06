@@ -1,0 +1,50 @@
+[
+  {
+    "activity": "Diesel (generator/boiler)",
+    "unit": "litre",
+    "scope": 1,
+    "ipcc_sector": "Energy - Stationary Combustion (Manufacturing Industries)",
+    "ipcc_code": "1.A.2",
+    "ghg_protocol_category": "Scope 1 - Stationary combustion"
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "unit": "m3",
+    "scope": 1,
+    "ipcc_sector": "Energy - Stationary Combustion (Manufacturing Industries)",
+    "ipcc_code": "1.A.2",
+    "ghg_protocol_category": "Scope 1 - Stationary combustion"
+  },
+  {
+    "activity": "Petrol vehicles",
+    "unit": "litre",
+    "scope": 1,
+    "ipcc_sector": "Energy - Road Transportation",
+    "ipcc_code": "1.A.3.b",
+    "ghg_protocol_category": "Scope 1 - Mobile combustion"
+  },
+  {
+    "activity": "Refrigerant leakage (R-134a)",
+    "unit": "kg",
+    "scope": 1,
+    "ipcc_sector": "IPPU - Refrigeration and Air Conditioning",
+    "ipcc_code": "2.F.1",
+    "ghg_protocol_category": "Scope 1 - Fugitive emissions"
+  },
+  {
+    "activity": "Grid electricity",
+    "unit": "kWh",
+    "scope": 2,
+    "ipcc_sector": "Energy - Electricity Generation (at the power plant)",
+    "ipcc_code": "1.A.1.a",
+    "ghg_protocol_category": "Scope 2 - Purchased electricity"
+  },
+  {
+    "activity": "Waste sent to landfill",
+    "unit": "kg",
+    "scope": 3,
+    "ipcc_sector": "Waste - Solid Waste Disposal",
+    "ipcc_code": "4.A",
+    "ghg_protocol_category": "Scope 3 - Category 5 Waste generated in operations"
+  }
+]

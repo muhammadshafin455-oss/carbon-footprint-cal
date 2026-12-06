@@ -1,0 +1,218 @@
+[
+  {
+    "activity": "Diesel (generator/boiler)",
+    "tier": "Tier 1",
+    "gas": "CO2",
+    "factor": 2.677,
+    "factor_unit": "kg CO2/litre",
+    "source": "IPCC 2006 Vol.2 Ch.2 Table 2.3 (74100 kg CO2/TJ) x NCV 43.0 TJ/Gg (Vol.2 Ch.1 Table 1.2) x density 0.84 kg/L (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Diesel (generator/boiler)",
+    "tier": "Tier 1",
+    "gas": "CH4",
+    "factor": 0.0001084,
+    "factor_unit": "kg CH4/litre",
+    "source": "IPCC 2006 Vol.2 Ch.2 Table 2.3 (3 kg CH4/TJ) x NCV 43.0 TJ/Gg x density 0.84 kg/L (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Diesel (generator/boiler)",
+    "tier": "Tier 1",
+    "gas": "N2O",
+    "factor": 0.00002167,
+    "factor_unit": "kg N2O/litre",
+    "source": "IPCC 2006 Vol.2 Ch.2 Table 2.3 (0.6 kg N2O/TJ) x NCV 43.0 TJ/Gg x density 0.84 kg/L (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Diesel (generator/boiler)",
+    "tier": "Tier 2",
+    "gas": "CO2",
+    "factor": 2.7,
+    "factor_unit": "kg CO2/litre",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Diesel (generator/boiler)",
+    "tier": "Tier 2",
+    "gas": "CH4",
+    "factor": 0.00011,
+    "factor_unit": "kg CH4/litre",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Diesel (generator/boiler)",
+    "tier": "Tier 2",
+    "gas": "N2O",
+    "factor": 0.000022,
+    "factor_unit": "kg N2O/litre",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "tier": "Tier 1",
+    "gas": "CO2",
+    "factor": 1.931,
+    "factor_unit": "kg CO2/m3",
+    "source": "IPCC 2006 Vol.2 Ch.2 Table 2.3 (56100 kg CO2/TJ) x NCV 48.0 TJ/Gg (Vol.2 Ch.1 Table 1.2) x density 0.717 kg/m3 (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "tier": "Tier 1",
+    "gas": "CH4",
+    "factor": 0.00003442,
+    "factor_unit": "kg CH4/m3",
+    "source": "IPCC 2006 Vol.2 Ch.2 Table 2.3 (1 kg CH4/TJ) x NCV 48.0 TJ/Gg x density 0.717 kg/m3 (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "tier": "Tier 1",
+    "gas": "N2O",
+    "factor": 0.000003442,
+    "factor_unit": "kg N2O/m3",
+    "source": "IPCC 2006 Vol.2 Ch.2 Table 2.3 (0.1 kg N2O/TJ) x NCV 48.0 TJ/Gg x density 0.717 kg/m3 (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "tier": "Tier 2",
+    "gas": "CO2",
+    "factor": 1.95,
+    "factor_unit": "kg CO2/m3",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "tier": "Tier 2",
+    "gas": "CH4",
+    "factor": 0.000035,
+    "factor_unit": "kg CH4/m3",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "tier": "Tier 2",
+    "gas": "N2O",
+    "factor": 0.0000035,
+    "factor_unit": "kg N2O/m3",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Petrol vehicles",
+    "tier": "Tier 1",
+    "gas": "CO2",
+    "factor": 2.272,
+    "factor_unit": "kg CO2/litre",
+    "source": "IPCC 2006 Vol.2 Ch.3 Table 3.2.1 (69300 kg CO2/TJ) x NCV 44.3 TJ/Gg (Vol.2 Ch.1 Table 1.2) x density 0.74 kg/L (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Petrol vehicles",
+    "tier": "Tier 1",
+    "gas": "CH4",
+    "factor": 0.001082,
+    "factor_unit": "kg CH4/litre",
+    "source": "IPCC 2006 Vol.2 Ch.3 Table 3.2.2 uncontrolled (33 kg CH4/TJ) x NCV 44.3 TJ/Gg x density 0.74 kg/L (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Petrol vehicles",
+    "tier": "Tier 1",
+    "gas": "N2O",
+    "factor": 0.0001049,
+    "factor_unit": "kg N2O/litre",
+    "source": "IPCC 2006 Vol.2 Ch.3 Table 3.2.2 uncontrolled (3.2 kg N2O/TJ) x NCV 44.3 TJ/Gg x density 0.74 kg/L (assumed)",
+    "year": "2006"
+  },
+  {
+    "activity": "Petrol vehicles",
+    "tier": "Tier 2",
+    "gas": "CO2",
+    "factor": 2.3,
+    "factor_unit": "kg CO2/litre",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Petrol vehicles",
+    "tier": "Tier 2",
+    "gas": "CH4",
+    "factor": 0.0011,
+    "factor_unit": "kg CH4/litre",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Petrol vehicles",
+    "tier": "Tier 2",
+    "gas": "N2O",
+    "factor": 0.0001,
+    "factor_unit": "kg N2O/litre",
+    "source": "EXAMPLE VALUE - replace with your country's published factor (national GHG inventory)",
+    "year": "-"
+  },
+  {
+    "activity": "Refrigerant leakage (R-134a)",
+    "tier": "Tier 1",
+    "gas": "HFC-134a",
+    "factor": 1,
+    "factor_unit": "kg HFC-134a/kg refilled",
+    "source": "IPCC 2006 Vol.3 Ch.7 mass-balance approach: refrigerant refilled = refrigerant leaked",
+    "year": "2006"
+  },
+  {
+    "activity": "Refrigerant leakage (R-134a)",
+    "tier": "Tier 2",
+    "gas": "HFC-134a",
+    "factor": 1,
+    "factor_unit": "kg HFC-134a/kg refilled",
+    "source": "IPCC 2006 Vol.3 Ch.7 mass-balance approach: refrigerant refilled = refrigerant leaked (same as Tier 1)",
+    "year": "2006"
+  },
+  {
+    "activity": "Grid electricity",
+    "tier": "Tier 1",
+    "gas": "CO2",
+    "factor": 0.48,
+    "factor_unit": "kg CO2/kWh",
+    "source": "EXAMPLE VALUE - IPCC gives no default grid factor; approx. world average grid intensity - verify with IEA",
+    "year": "-"
+  },
+  {
+    "activity": "Grid electricity",
+    "tier": "Tier 2",
+    "gas": "CO2",
+    "factor": 0.42,
+    "factor_unit": "kg CO2/kWh",
+    "source": "EXAMPLE VALUE - replace with your national grid emission factor",
+    "year": "-"
+  },
+  {
+    "activity": "Waste sent to landfill",
+    "tier": "Tier 1",
+    "gas": "CH4",
+    "factor": 0.03,
+    "factor_unit": "kg CH4/kg waste",
+    "source": "IPCC 2006 Vol.5 Ch.3 Eq.3.1 mass balance: MCF 0.6 (Table 3.1) x DOC 0.15 (food waste; Ch.2 Table 2.4) x DOCf 0.5 x F 0.5 x 16/12 x (1-OX 0)",
+    "year": "2006"
+  },
+  {
+    "activity": "Waste sent to landfill",
+    "tier": "Tier 2",
+    "gas": "CH4",
+    "factor": 0.036,
+    "factor_unit": "kg CH4/kg waste",
+    "source": "EXAMPLE VALUE - replace with country-specific DOC and MCF values",
+    "year": "-"
+  }
+]

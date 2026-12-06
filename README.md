@@ -1,7 +1,7 @@
 # Carbon Footprint Calculator
 
-A simple tool that calculates the carbon footprint of an organisation using
-the **IPCC 2006 Guidelines** and **IPCC AR5 GWP values (100-year)**, and shows
+A web app that calculates the carbon footprint of an organisation using the
+**IPCC 2006 Guidelines** and **IPCC AR5 GWP values (100-year)**. It shows
 results by **Scope 1, Scope 2 and Scope 3** (GHG Protocol).
 
 > For education only. It gives estimates and is not an official emission inventory.
@@ -12,91 +12,80 @@ results by **Scope 1, Scope 2 and Scope 3** (GHG Protocol).
 - Choose Tier 1, Tier 2 or Tier 3 for each activity
 - Enter activity data with its unit (litre, m3, kWh, kg)
 - CO2, CH4 and N2O are calculated separately, then converted to CO2e with GWP
-- Scope 1, 2 and 3 totals, a table and charts
+- Scope 1, 2 and 3 totals, a results table and bar charts
 - Hotspot (biggest source) and reduction solutions
 - Error messages for wrong or missing input
-- All emission factors are in CSV files in the `data` folder, so they are easy to update
+- All emission factors are in JSON files in `src/data`, so they are easy to update
+- Download results as CSV
 
 ## Built with
 
-- [Python 3](https://www.python.org/)
-- [Streamlit](https://streamlit.io/) for the web interface
-- [pandas](https://pandas.pydata.org/) for tables
-- [pytest](https://pytest.org/) for automatic tests
+- [Next.js](https://nextjs.org/) + [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Vitest](https://vitest.dev/) for automatic tests
 
 ## How to start the project
 
-You need Python 3.9 or newer.
-
-**1. Get the code**
+You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```bash
 git clone https://github.com/muhammadshafin455-oss/carbon-footprint-cal.git
 cd carbon-footprint-cal
+npm install        # only the first time
+npm run dev
 ```
 
-**2. Create a virtual environment and install the libraries (only the first time)**
-
-Mac / Linux:
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Windows:
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-**3. Run the app**
-
-```bash
-streamlit run app.py
-```
-
-The app opens in your browser at http://localhost:8501.
-Press `Ctrl + C` in the terminal to stop it.
-
-Next time you only need: activate the virtual environment (step 2, second line) and `streamlit run app.py`.
+Open **http://localhost:3000** in your browser. Press `Ctrl + C` in the terminal to stop it.
 
 ## How to test the project
 
-**Automatic tests**: with the virtual environment active, run:
+**Automatic tests:**
 
 ```bash
-pytest
+npm test
 ```
 
-You should see `20 passed`. The tests check the formula, GWP conversion,
+You should see `25 passed`. The tests check the formula, GWP conversion,
 Tier 3 input, error messages, scope totals, hotspot, that every factor has a
 source, year and unit, and the full sample case study.
 
-**Manual test (also good for the live demo)**:
+**Manual test (also good for the live demo):**
 
-1. Open the app and go to **1. Enter data**.
+1. Run `npm run dev` and open http://localhost:3000.
 2. Click **Add activity** with the amount empty: you should see an error.
 3. Type `abc` or `-5` as the amount: you should see an error.
-4. Select *Diesel*, *Tier 1*, type `1000` and click **Add activity**.
-5. Click **Load sample case study (textile mill)**.
-6. Go to **2. Results and report**: the total should be **923.99 t CO2e**
-   and the hotspot should be **Grid electricity (54.5%)**.
-   Compare with the hand calculation in [docs/case_study.md](docs/case_study.md).
+4. Choose *Diesel*, *Tier 1*, type `1000` and click **Add activity**.
+5. Click **Load sample case study**. The total should be **923.99 t CO2e** and
+   the hotspot should be **Grid electricity (54.5%)**. Compare with the hand
+   calculation in [docs/case_study.md](docs/case_study.md).
+6. Open the **Method, sectors & emission factors** tab to see the IPCC sector to
+   scope table and all emission factors with their sources.
+
+**Other commands:**
+
+```bash
+npm run build   # check that the project builds without errors
+npm run lint    # check code style
+```
 
 ## Project structure
 
 ```
-app.py                       the web interface (Streamlit)
-calculator.py                all the calculations
-data/activities.csv          activity -> unit, IPCC sector, scope
-data/emission_factors.csv    emission factors with source, year and unit
-data/gwp.csv                 GWP values (IPCC AR5, 100-year)
-data/solutions.csv           reduction solutions for each activity
-data/sample_case_study.csv   sample textile mill data
-docs/case_study.md           full hand calculation of the case study
-tests/test_calculator.py     automatic tests
+src/app/page.tsx                 the main page
+src/components/Calculator.tsx    keeps the list of activities, tabs, layout
+src/components/ActivityForm.tsx  activity / tier / amount form with error checks
+src/components/Results.tsx       totals, charts, hotspot, solutions, tables
+src/components/BarChart.tsx      simple bar chart made with Tailwind
+src/components/ReferenceTables.tsx  formula, tiers, GWP, sector-scope table
+src/lib/calculator.ts            all the calculations
+src/lib/calculator.test.ts       automatic tests
+src/data/activities.json         activity -> unit, IPCC sector, scope
+src/data/emissionFactors.json    emission factors with source, year and unit
+src/data/gwp.json                GWP values (IPCC AR5, 100-year)
+src/data/solutions.json          reduction solutions for each activity
+src/data/sampleCaseStudy.json    sample textile mill data
+docs/case_study.md               full hand calculation of the case study
 ```
 
 ## Method
@@ -109,10 +98,10 @@ tests/test_calculator.py     automatic tests
 
 ### Updating emission factors
 
-Open `data/emission_factors.csv` in Excel, change the value, source and year,
-save it as CSV and restart the app.
+Open `src/data/emissionFactors.json`, change the `factor`, `source` and `year`,
+and save. The app reloads by itself while `npm run dev` is running.
 
-**Important:** rows whose source starts with `EXAMPLE VALUE` (Tier 2 factors and
+**Important:** entries whose source starts with `EXAMPLE VALUE` (Tier 2 factors and
 the electricity factors) are placeholders. Replace them with official values for
 your country (national GHG inventory / national grid emission factor) before
 submitting. The app shows a warning while example values are used.

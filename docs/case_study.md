@@ -1,9 +1,9 @@
 # Sample Case Study: Textile Mill (one year of data)
 
 This case study is used to test the software. The same numbers are in
-`data/sample_case_study.csv`. You can load them in the app with the button
-**"Load sample case study (textile mill)"**. The automatic test
-`test_sample_case_study_matches_hand_calculation` checks that the app gives the
+`src/data/sampleCaseStudy.json`. You can load them in the app with the button
+**"Load sample case study"**. The automatic test
+"Sample case study: matches the hand calculation" (in `src/lib/calculator.test.ts`) checks that the app gives the
 same answer as the hand calculation below.
 
 GWP values: IPCC AR5, 100-year (CO2 = 1, CH4 = 28, N2O = 265, HFC-134a = 1300).

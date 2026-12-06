@@ -1,7 +1,0 @@
-activity,tier,amount
-Diesel (generator/boiler),Tier 1,20000
-Natural gas (boiler/heating),Tier 1,150000
-Petrol vehicles,Tier 1,8000
-Refrigerant leakage (R-134a),Tier 1,25
-Grid electricity,Tier 2,1200000
-Waste sent to landfill,Tier 1,30000

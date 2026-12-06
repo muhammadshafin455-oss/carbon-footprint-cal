@@ -1,0 +1,74 @@
+[
+  {
+    "activity": "Diesel (generator/boiler)",
+    "solution": "Replace diesel generators with grid power or rooftop solar with battery backup."
+  },
+  {
+    "activity": "Diesel (generator/boiler)",
+    "solution": "Service generators regularly and avoid running them at low load."
+  },
+  {
+    "activity": "Diesel (generator/boiler)",
+    "solution": "Switch boilers from diesel to natural gas or biomass."
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "solution": "Insulate steam and hot-water pipes to cut heat loss."
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "solution": "Install a boiler economiser and recover heat from exhaust gases."
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "solution": "Use solar water heaters to pre-heat boiler feed water."
+  },
+  {
+    "activity": "Petrol vehicles",
+    "solution": "Plan routes better and encourage car-pooling to reduce fuel use."
+  },
+  {
+    "activity": "Petrol vehicles",
+    "solution": "Replace old vehicles with hybrid or electric vehicles."
+  },
+  {
+    "activity": "Petrol vehicles",
+    "solution": "Keep tyres correctly inflated and service engines on time."
+  },
+  {
+    "activity": "Refrigerant leakage (R-134a)",
+    "solution": "Check AC and fridge units for leaks every year and fix them quickly."
+  },
+  {
+    "activity": "Refrigerant leakage (R-134a)",
+    "solution": "Train technicians to recover refrigerant instead of releasing it."
+  },
+  {
+    "activity": "Refrigerant leakage (R-134a)",
+    "solution": "Move to low-GWP refrigerants such as R-290 or R-600a when replacing units."
+  },
+  {
+    "activity": "Grid electricity",
+    "solution": "Install rooftop solar panels."
+  },
+  {
+    "activity": "Grid electricity",
+    "solution": "Switch to LED lighting and energy-efficient motors (IE3/IE4)."
+  },
+  {
+    "activity": "Grid electricity",
+    "solution": "Use variable speed drives on pumps and fans and switch off idle machines."
+  },
+  {
+    "activity": "Waste sent to landfill",
+    "solution": "Separate waste and recycle paper / plastic / metal."
+  },
+  {
+    "activity": "Waste sent to landfill",
+    "solution": "Compost food and garden waste instead of landfilling it."
+  },
+  {
+    "activity": "Waste sent to landfill",
+    "solution": "Reduce packaging and reuse materials where possible."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "activity": "Diesel (generator/boiler)",
+    "tier": "Tier 1",
+    "amount": 20000
+  },
+  {
+    "activity": "Natural gas (boiler/heating)",
+    "tier": "Tier 1",
+    "amount": 150000
+  },
+  {
+    "activity": "Petrol vehicles",
+    "tier": "Tier 1",
+    "amount": 8000
+  },
+  {
+    "activity": "Refrigerant leakage (R-134a)",
+    "tier": "Tier 1",
+    "amount": 25
+  },
+  {
+    "activity": "Grid electricity",
+    "tier": "Tier 2",
+    "amount": 1200000
+  },
+  {
+    "activity": "Waste sent to landfill",
+    "tier": "Tier 1",
+    "amount": 30000
+  }
+]
