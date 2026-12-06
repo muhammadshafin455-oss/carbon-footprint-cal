@@ -1,0 +1,7 @@
+activity,unit,scope,ipcc_sector,ipcc_code,ghg_protocol_category
+Diesel (generator/boiler),litre,1,Energy - Stationary Combustion (Manufacturing Industries),1.A.2,Scope 1 - Stationary combustion
+Natural gas (boiler/heating),m3,1,Energy - Stationary Combustion (Manufacturing Industries),1.A.2,Scope 1 - Stationary combustion
+Petrol vehicles,litre,1,Energy - Road Transportation,1.A.3.b,Scope 1 - Mobile combustion
+Refrigerant leakage (R-134a),kg,1,IPPU - Refrigeration and Air Conditioning,2.F.1,Scope 1 - Fugitive emissions
+Grid electricity,kWh,2,Energy - Electricity Generation (at the power plant),1.A.1.a,Scope 2 - Purchased electricity
+Waste sent to landfill,kg,3,Waste - Solid Waste Disposal,4.A,Scope 3 - Category 5 Waste generated in operations
