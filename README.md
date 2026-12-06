@@ -69,6 +69,24 @@ npm run build   # check that the project builds without errors
 npm run lint    # check code style
 ```
 
+## Deploying on Render
+
+1. On [render.com](https://render.com), click **New → Web Service** and connect this GitHub repository.
+2. Use these settings:
+
+   | Setting | Value |
+   |---|---|
+   | Branch | `main` |
+   | Runtime | Node |
+   | Build Command | `npm install && npm run build` |
+   | Start Command | `npm start` |
+
+3. Click **Deploy**. Render gives you a link like `https://<your-app>.onrender.com`.
+
+The Node version (22) comes from `engines` in `package.json`. On the free plan the
+app goes to sleep after 15 minutes without visitors, so the first load can take
+about a minute. Open the link a few minutes before a live demo.
+
 ## Project structure
 
 ```
