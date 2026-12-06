@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ActivityForm from "@/components/ActivityForm";
 import Card from "@/components/Card";
 import ReferenceTables from "@/components/ReferenceTables";
@@ -10,12 +10,26 @@ import { fmt } from "@/lib/format";
 
 type Tab = "calculator" | "method";
 
+// How long the "Calculating..." loader is shown (in milliseconds).
+const LOADING_TIME = 800;
+
 export default function Calculator() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [tab, setTab] = useState<Tab>("calculator");
+  const [loading, setLoading] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Every change to the list goes through here, so the user always sees
+  // a short loader on the right side before the new results appear.
+  function updateEntries(newEntries: Entry[]) {
+    setEntries(newEntries);
+    setLoading(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setLoading(false), LOADING_TIME);
+  }
 
   function removeEntry(index: number) {
-    setEntries(entries.filter((_, i) => i !== index));
+    updateEntries(entries.filter((_, i) => i !== index));
   }
 
   return (
@@ -51,21 +65,24 @@ export default function Calculator() {
           {/* Left column: input */}
           <div className="space-y-6">
             <Card title="1. Add an activity">
-              <ActivityForm onAdd={(entry) => setEntries([...entries, entry])} />
+              <ActivityForm
+                busy={loading}
+                onAdd={(entry) => updateEntries([...entries, entry])}
+              />
             </Card>
 
             <Card title="2. Your activities">
               <div className="mb-4 flex gap-2">
                 <button
                   type="button"
-                  onClick={() => setEntries(loadSampleCaseStudy())}
+                  onClick={() => updateEntries(loadSampleCaseStudy())}
                   className="flex-1 rounded-lg border border-emerald-600 px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50"
                 >
                   Load sample case study
                 </button>
                 <button
                   type="button"
-                  onClick={() => setEntries([])}
+                  onClick={() => updateEntries([])}
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
                 >
                   Clear all
@@ -101,10 +118,25 @@ export default function Calculator() {
             </Card>
           </div>
 
-          {/* Right column: results */}
-          <Results entries={entries} />
+          {/* Right column: results (with a loader on top while calculating) */}
+          <div className="relative" aria-busy={loading}>
+            <Results entries={entries} />
+            {loading && <LoadingOverlay />}
+          </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Covers the results with a blur and a spinner while they are being calculated. */
+function LoadingOverlay() {
+  return (
+    <div className="absolute inset-0 z-10 flex justify-center rounded-2xl bg-white/70 backdrop-blur-sm">
+      <div className="sticky top-1/3 mt-24 flex h-fit flex-col items-center gap-3 rounded-2xl bg-white px-8 py-6 shadow-lg ring-1 ring-slate-200">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-emerald-200 border-t-emerald-600" />
+        <p className="text-sm font-medium text-slate-700">Calculating emissions...</p>
+      </div>
     </div>
   );
 }

@@ -16,7 +16,13 @@ const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 " +
   "focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200";
 
-export default function ActivityForm({ onAdd }: { onAdd: (entry: Entry) => void }) {
+export default function ActivityForm({
+  onAdd,
+  busy = false,
+}: {
+  onAdd: (entry: Entry) => void;
+  busy?: boolean;
+}) {
   const [activity, setActivity] = useState(ACTIVITIES[0].activity);
   const [tier, setTier] = useState<Tier>("Tier 1");
   const [amountText, setAmountText] = useState("");
@@ -36,6 +42,7 @@ export default function ActivityForm({ onAdd }: { onAdd: (entry: Entry) => void 
   }
 
   function handleAdd() {
+    if (busy) return; // wait until the last calculation has finished
     const newErrors: string[] = [];
     setMessage("");
 
@@ -177,9 +184,13 @@ export default function ActivityForm({ onAdd }: { onAdd: (entry: Entry) => void 
       <button
         type="button"
         onClick={handleAdd}
-        className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+        disabled={busy}
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-70"
       >
-        Add activity
+        {busy && (
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+        )}
+        {busy ? "Calculating..." : "Add activity"}
       </button>
     </div>
   );
