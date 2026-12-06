@@ -77,7 +77,9 @@ export default function ActivityForm({
       customSource: tier === "Tier 3" ? tier3Source.trim() : undefined,
     });
     setAmountText("");
-    setMessage(`Added ${amount.value!.toLocaleString()} ${unit} of ${activity} (${tier}).`);
+    setMessage(
+      `Added ${amount.value!.toLocaleString()} ${unit} of ${activity} (${tier}) and saved it to History.`,
+    );
   }
 
   return (

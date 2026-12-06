@@ -3,12 +3,14 @@
 import { useRef, useState } from "react";
 import ActivityForm from "@/components/ActivityForm";
 import Card from "@/components/Card";
+import HistoryPanel from "@/components/HistoryPanel";
 import ReferenceTables from "@/components/ReferenceTables";
 import Results from "@/components/Results";
 import { getActivity, loadSampleCaseStudy, type Entry } from "@/lib/calculator";
 import { fmt } from "@/lib/format";
+import { MAX_HISTORY, recordCalculation, useHistory } from "@/lib/history";
 
-type Tab = "calculator" | "method";
+type Tab = "calculator" | "history" | "method";
 
 // How long the "Calculating..." loader is shown (in milliseconds).
 const LOADING_TIME = 800;
@@ -18,6 +20,7 @@ export default function Calculator() {
   const [tab, setTab] = useState<Tab>("calculator");
   const [loading, setLoading] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const history = useHistory();
 
   // Every change to the list goes through here, so the user always sees
   // a short loader on the right side before the new results appear.
@@ -28,6 +31,18 @@ export default function Calculator() {
     timer.current = setTimeout(() => setLoading(false), LOADING_TIME);
   }
 
+  // A new activity from the form: add it to the list AND save it to the history.
+  function addEntry(entry: Entry) {
+    updateEntries([...entries, entry]);
+    recordCalculation(entry);
+  }
+
+  // "Add to calculator" in the history tab: put an old calculation back in the list.
+  function addFromHistory(entry: Entry) {
+    updateEntries([...entries, entry]);
+    setTab("calculator");
+  }
+
   function removeEntry(index: number) {
     updateEntries(entries.filter((_, i) => i !== index));
   }
@@ -35,10 +50,11 @@ export default function Calculator() {
   return (
     <div>
       {/* Tabs */}
-      <div className="mb-6 flex gap-2">
+      <div className="mb-6 flex flex-wrap gap-2">
         {(
           [
             ["calculator", "Calculator"],
+            ["history", `History (${history.length}/${MAX_HISTORY})`],
             ["method", "Method, sectors & emission factors"],
           ] as const
         ).map(([key, label]) => (
@@ -60,6 +76,8 @@ export default function Calculator() {
 
       {tab === "method" ? (
         <ReferenceTables />
+      ) : tab === "history" ? (
+        <HistoryPanel onUseAgain={addFromHistory} />
       ) : (
         <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
           {/* Left column: input */}
@@ -67,7 +85,7 @@ export default function Calculator() {
             <Card title="1. Add an activity">
               <ActivityForm
                 busy={loading}
-                onAdd={(entry) => updateEntries([...entries, entry])}
+                onAdd={addEntry}
               />
             </Card>
 

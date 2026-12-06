@@ -17,6 +17,7 @@ results by **Scope 1, Scope 2 and Scope 3** (GHG Protocol).
 - Error messages for wrong or missing input
 - All emission factors are in JSON files in `src/data`, so they are easy to update
 - Download results as CSV
+- History tab: the latest 20 calculations are saved in the browser and survive a page refresh
 
 ## Built with
 
@@ -46,9 +47,9 @@ Open **http://localhost:3000** in your browser. Press `Ctrl + C` in the terminal
 npm test
 ```
 
-You should see `25 passed`. The tests check the formula, GWP conversion,
+You should see `28 passed`. The tests check the formula, GWP conversion,
 Tier 3 input, error messages, scope totals, hotspot, that every factor has a
-source, year and unit, and the full sample case study.
+source, year and unit, the full sample case study, and that the history keeps only the latest 20 calculations.
 
 **Manual test (also good for the live demo):**
 
@@ -98,6 +99,9 @@ src/components/BarChart.tsx      simple bar chart made with Tailwind
 src/components/ReferenceTables.tsx  formula, tiers, GWP, sector-scope table
 src/lib/calculator.ts            all the calculations
 src/lib/calculator.test.ts       automatic tests
+src/lib/history.ts               saves the latest 20 calculations in the browser
+src/lib/history.test.ts          tests for the history
+src/components/HistoryPanel.tsx  the History tab
 src/data/activities.json         activity -> unit, IPCC sector, scope
 src/data/emissionFactors.json    emission factors with source, year and unit
 src/data/gwp.json                GWP values (IPCC AR5, 100-year)
